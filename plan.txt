@@ -1,0 +1,32 @@
+useref orqali biz componentni render dan ushlab qolishimiz mumkun yani useState component rendergauchratsa useRef da rendring bo’lmaydi
+ yani useRefe object bo’lib unda current bo’ladi va current da istalgan type dagi qiymat saqlayolamiz qiymat saqlay olamiz yani
+  useRef react methodi bo’lib object return qiladi va bu object property si o’zgarsa component render bo’lmaydi 
+
+useRef( ) elon qilinganda unga initialvalue bersak bo’ladi
+ u currentga boshlang’ich qiymat bo’lib tushadi va keyinchalik unga boshqa qiymat berishimiz mumkun bo’ladi va keyingi rederdaham
+useRef shu berilgan qiymatni qaytaradi shu addres bilan yani yangittan yanigi link emas va useRef Mutable hisoblanadi
+useRef( ) rendring vaqtida yozish yoki o’qib olish mumkun emas va useRef( ) orqali real DOM elementlarini olib boshqarishimiz mumkun bo’ladi 
+va bu 1 chi rendringda ref oladi va keyingi rendringda ushani ishlatadi 
+- useOutsideClick()
+    
+    bu hook ko’p holatlarda modal yoki tooltip droupdown va shunga o’xshash componentlarda ishlatiladi agar elementdan tashqariga click bosilsa modal yoki shunga oxshash componentlar yopiladi 
+    1. **Modal yoki Dropdownni yopish:**
+    Foydalanuvchi modal yoki dropdown tashqarisiga bosganda, ularni yopish kerak bo'lsa.
+    2. **Kontekst menyu:**
+    Biror menyu ochilgandan keyin tashqarida bosilganda uni yashirish.
+    3. **Qulay UX (User Experience):**
+    Komponent tashqarisida bo'ladigan harakatlarga javob berish orqali interaktivlikni oshirish.
+- useDebonunce()
+    `useDebounce` hook biror qiymat (masalan, `inputValue`) tez-tez o'zgarayotgan holatlarda o'zgarishlar orasidagi **kutilgan vaqtdan (delay)** keyin amaliyot bajarish uchun ishlatiladi
+    Bu quyidagi vaziyatlarda foydali:
+    1. **API chaqiruvlar sonini kamaytirish:** Masalan, har bir harf yozilganida emas, yozish tugagandan keyin API so'rovni amalga oshirish.
+    2. **Performansni oshirish:** Haddan tashqari ko'p renderlarni yoki hisoblashlarni oldini olish.
+    3. **Qo'shimcha yukni kamaytirish:** Hodisalarni sekinlashtirish orqali tizimning ishlashini yaxshilash.
+    ### **Qanday ishlaydi?**
+    
+    1. Hook `value` va `delay` qabul qiladi.
+    2. Har safar `value` o'zgarganda:
+        - Hook `setTimeout` funksiyasi yordamida **ma'lum bir vaqt kutadi (`delay`)**.
+        - Kutish tugagach, `debouncedValue` o'zgartiriladi.
+    3. Agar `value` yoki `delay` yana o'zgarsa yoki komponent unmount qilinsa, **`clearTimeout` yordamida** oldingi timeout bekor qilinadi.
+    4. Hook qayta render bo'lsa ham, kutish tugamasdan hech qanday amaliyot bajarilmaydi.
